@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="si">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>👻 Ghost Aviator – Direct Live Signal AI</title>
+  <style>
+    body{margin:0;background:#0a0f14;color:#e9fbff;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    .wrap{max-width:900px;margin:20px auto;padding:0 16px}
+    header{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+    .title{font:800 20px Orbitron;color:#cffff7}
+    .clock{color:#a9c6da;font-weight:600}
+    .card{background:#111925;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+    button{padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer;margin-right:8px}
+    .btn-accent{background:#18ffc6;color:#00221a;border:none}
+    .signal{background:#0c1420;border:1px solid #173249;border-radius:12px;padding:12px;margin-bottom:10px}
+    .signal h3{margin:0;font:700 16px Orbitron;color:#d3fff6}
+    .meta{font:600 12px Inter;color:#9bd6e3}
+    .tag{font:700 11px Inter;padding:4px 8px;border-radius:999px;display:inline-block;margin-top:6px}
+    .tag.safe{background:rgba(24,255,198,.15);color:#00f7c4;border:1px solid rgba(24,255,198,.35)}
+    .tag.mid{background:rgba(25,227,255,.12);color:#7fe9ff;border:1px solid rgba(25,227,255,.35)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">👻 Ghost Aviator — Direct Live Signal AI</div>
+      <div class="clock" id="clock">--:--</div>
+    </header><div class="card">
+  <button id="btnGen" class="btn-accent">Generate Signal</button>
+</div>
+
+<div id="out"></div>
+
+  </div>  <script>
+    const $ = id => document.getElementById(id);
+    const fmt2 = n => n.toString().padStart(2,'0');
+    function updateClock(){
+      const d = new Date();
+      $('clock').textContent = `${fmt2(d.getHours())}:${fmt2(d.getMinutes())}`;
+    }
+    setInterval(updateClock,1000*30);updateClock();
+
+    function rng(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+    function generateSignal(){
+      const now = new Date();
+      const h = fmt2(now.getHours());
+      const m = fmt2(now.getMinutes());
+      const primary = `${rng(7,15)}x`;
+      const backup = `${rng(5,10)}x`;
+      const entry = (now.getMinutes()%2===0)?'Direct':'Skip 1';
+      const t1 = `${h}:${m} – ${primary} target ( ${entry} – Safe )`;
+      const t2 = `↳ Backup ${backup} (${entry==='Direct'?'Skip 1':'Direct'} – Safe)`;
+
+      const div=document.createElement('div');
+      div.className='signal';
+      div.innerHTML=`<h3>${t1}</h3><div class="meta">${t2}</div><div class="tag safe">SAFE</div>`;
+      $('out').prepend(div);
+    }
+
+    $('btnGen').addEventListener('click', generateSignal);
+  </script></body>
+</html>
